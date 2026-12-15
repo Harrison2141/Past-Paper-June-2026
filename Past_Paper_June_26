@@ -1,0 +1,52 @@
+START
+
+    OUTPUT "Enter customer name"
+    INPUT Name
+
+    OUTPUT "Enter customer address"
+    INPUT Address
+
+    OUTPUT "Enter roof length (5-15)"
+    INPUT Length
+
+    WHILE Length < 5 OR Length > 15
+        OUTPUT "Invalid length, try again"
+        INPUT Length
+    ENDWHILE
+
+    OUTPUT "Enter roof width (3-5)"
+    INPUT Width
+
+    WHILE Width < 3 OR Width > 5
+        OUTPUT "Invalid width, try again"
+        INPUT Width
+    ENDWHILE
+
+    Area = Length * Width
+
+    IF Area <= 21 THEN
+        Panels = 8
+        Power = 3
+    ELSE IF Area <= 29 THEN
+        Panels = 12
+        Power = 4.5
+    ELSE IF Area <= 39 THEN
+        Panels = 16
+        Power = 6.4
+    ELSE
+        Panels = 20
+        Power = 8
+    ENDIF
+
+    Panel_Cost = Panels * 195
+    Inverter_Cost = 1200
+
+    IF Panels <= 12 THEN
+        Installation_Cost = 2300
+    ELSE
+        Installation_Cost = 4200
+    ENDIF
+
+    Total_Cost = Panel_Cost + Inverter_Cost + Installation_Cost
+
+End
